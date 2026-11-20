@@ -2,7 +2,7 @@
 <!--
   나란히 받기 페이지 - 「친구에게 추천하기」 글에 들어가는 링크 하나.
     https://sya-apps.github.io/naranhi/get.html
-  안드로이드: 1.5초 뒤 Google Play 로 자동 이동(+ 단추 둘)  /  아이폰·아이패드: 자동 이동 없음, 안내 그림을 읽을 시간
+  안드로이드: 1.5초 뒤 Google Play 로 자동 이동(+ 단추 둘)  /  아이폰·아이패드: 1.5초 뒤 App Store 로 이동(2026-11-17 공개)
   PC: 1.5초 뒤 웹으로  /  주소 뒤 ?stay 를 붙이면 자동 이동을 끈다(시험용)
   카톡 미리보기는 아래 og 태그를 쓴다(Play 주소는 카톡이 미리보기를 못 만들어서 이 페이지가 대신한다).
   본보기: 학원시간표 web/get.html · 디자인은 이 앱 것(레몬크림 · 진갈색 잉크 · 세이지 · 고운돋움)
@@ -83,11 +83,11 @@
     alt.style.display = 'block'; alt.textContent = '웹으로 먼저 써 보기'; alt.href = web;
     if (!stay) setTimeout(function () { location.href = play; }, 1500);
   } else if (iphone) {
-    /* 아이폰은 자동으로 넘기지 않는다. 앱스토어에 공개되면 이 줄의 주소만 넣는다(IOS_STORE) */
-    msg.textContent = '아이폰 앱스토어 출시 준비 중이에요. 웹으로 먼저 써 보고 홈 화면에 추가하면 앱처럼 써요.';
-    go.textContent = 'App Store 준비 중'; go.removeAttribute('href'); go.style.pointerEvents = 'none'; go.style.opacity = '.6';
-    alt.style.display = 'block'; alt.textContent = '웹으로 열기'; alt.href = web;
-    document.getElementById('guide').style.display = 'block';
+    var ios = 'https://apps.apple.com/kr/app/id6823442782';
+    msg.textContent = '아이폰이에요. App Store에서 앱을 받아요.';
+    go.textContent = 'App Store에서 앱 받기'; go.href = ios;
+    alt.style.display = 'block'; alt.textContent = '웹으로 먼저 써 보기'; alt.href = web;
+    if (!stay) setTimeout(function () { location.href = ios; }, 1500);
   } else {
     msg.textContent = '컴퓨터예요. 웹으로 열어요.';
     go.textContent = '웹으로 열기'; go.href = web;
