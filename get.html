@@ -75,18 +75,18 @@
   var iphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   var stay = /[?&]stay/.test(location.search);
   var play = 'https://play.google.com/store/apps/details?id=app.sya.reading_log';
+  var threads = /[?&]from=threads(&|$)/.test(location.search);
+  if (threads) play += '&referrer=utm_source%3Dthreads';
   var web = 'https://sya-apps.github.io/naranhi/';
   var go = document.getElementById('go'), alt = document.getElementById('alt'), msg = document.getElementById('msg');
   if (android) {
     msg.textContent = '안드로이드예요. Google Play로 가서 앱을 받아요.';
     go.textContent = 'Google Play에서 앱 받기'; go.href = play;
-    alt.style.display = 'block'; alt.textContent = '웹으로 먼저 써 보기'; alt.href = web;
     if (!stay) setTimeout(function () { location.href = play; }, 1500);
   } else if (iphone) {
-    var ios = 'https://apps.apple.com/kr/app/id6823442782';
+    var ios = 'https://apps.apple.com/kr/app/id6823442782' + (threads ? '?ct=threads' : '');
     msg.textContent = '아이폰이에요. App Store에서 앱을 받아요.';
     go.textContent = 'App Store에서 앱 받기'; go.href = ios;
-    alt.style.display = 'block'; alt.textContent = '웹으로 먼저 써 보기'; alt.href = web;
     if (!stay) setTimeout(function () { location.href = ios; }, 1500);
   } else {
     msg.textContent = '컴퓨터예요. 웹으로 열어요.';
